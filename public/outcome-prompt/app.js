@@ -63,7 +63,7 @@ let previous = '';
 let record = null;
 let pending = null;
 let busy = false;
-let loadedExample = '';
+let workedExample = '';
 
 function exampleDraft(key) {
   const panel = panels.find(item => item.dataset.scenario === key);
@@ -81,20 +81,22 @@ $('scenarios').hidden = false;
 
 function updateDraftControls() {
   $('counter').textContent = source.value.length.toLocaleString() + ' / 4,000';
-  // Switching the worked example never replaces a visitor's own writing.
-  $('example').hidden = !!previous || (!!source.value.trim() && source.value !== loadedExample);
+  // Switching the worked example must preserve linked drafts and visitor edits.
+  $('example').hidden = !!previous || (!!source.value.trim() && source.value !== workedExample);
 }
 
 const requested = query.get('example');
-if (scenarioInputs.some(input => input.value === requested)) selectScenario(requested);
-if (requested) loadedExample = exampleDraft(requested);
-source.value = loadedExample;
+if (requested) source.value = exampleDraft(requested);
+if (scenarioInputs.some(input => input.value === requested)) {
+  selectScenario(requested);
+  workedExample = source.value;
+}
 updateDraftControls();
 
 $('example').onclick = () => {
   if (busy) return;
-  loadedExample = exampleDraft(selectedScenario);
-  source.value = loadedExample;
+  workedExample = exampleDraft(selectedScenario);
+  source.value = workedExample;
   updateDraftControls();
   source.focus();
 };
@@ -218,7 +220,7 @@ $('revise').onclick = () => {
 $('back-result').onclick = () => { if (record && !busy) showResult(); };
 $('fresh').onclick = () => {
   if (busy) return;
-  previous = loadedExample = '';
+  previous = workedExample = '';
   record = pending = null;
   source.value = editable.value = '';
   $('before-text').textContent = $('change-text').textContent = $('answer').textContent = '';
