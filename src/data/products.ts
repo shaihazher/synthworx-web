@@ -20,8 +20,8 @@ export const products = [
     name: 'Federal Evidence Desk',
     subject: 'Federal résumés',
     href: '/federal-desk/?src=synthworx',
-    task: 'Tailor a federal résumé',
-    description: 'Find words your résumé bullets share with a U.S. federal vacancy. Use the offline desk to build a two-page résumé for that job.',
+    task: 'Check a federal résumé for free',
+    description: 'Compare your résumé bullets with a U.S. federal job announcement. Use the optional $39 offline desk to build and export a two-page résumé.',
   },
   {
     id: 'outcome',
