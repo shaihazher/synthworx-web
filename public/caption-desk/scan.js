@@ -6,7 +6,7 @@ const CaptionQC = (() => {
   function ms(h,m,s,f) { return +h*3600000 + +m*60000 + +s*1000 + +f; }
   function scan(input) {
     const cleaned = input.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
-    const blocks = [], findings = [];
+    const blocks = [], findingsByCue = [];
     let lines = [], first = 1;
     function finish() {
       if (lines.length) blocks.push({lines, line:first});
@@ -18,15 +18,20 @@ const CaptionQC = (() => {
       lines.push(content);
     });
     finish();
-    let previous = null, furthest = null;
+    let previous = null;
     const ids = new Set();
+    function addFinding(cue,rule,group,detail,action) {
+      const {index,id,line,stamp} = cue;
+      findingsByCue[index-1].push({index,id,line,stamp,rule,group,detail,action});
+    }
     const cues = blocks.map((block,index) => {
       const {lines, line} = block;
       const hasID = /^\d+$/.test(lines[0].trim());
       const ti = hasID ? 1 : 0;
       const stamp = (lines[ti] || '').trim();
       const cue = {index:index+1, id:hasID ? lines[0].trim() : '', line, stamp, lines, ti};
-      const issue = (rule,group,detail,action) => findings.push({index:cue.index,id:cue.id,line,stamp,rule,group,detail,action});
+      findingsByCue.push([]);
+      const issue = (rule,group,detail,action) => addFinding(cue,rule,group,detail,action);
       if (!hasID) issue('Missing numeric ID','Structure','This block does not begin with a numeric cue ID.','Check the block boundary and add its cue number.');
       else if (ids.has(cue.id)) issue('Repeated ID','Structure','Another block already uses this numeric ID.','Renumber the cues in sequence for a clear editorial handoff.');
       if (hasID) ids.add(cue.id);
@@ -51,16 +56,21 @@ const CaptionQC = (() => {
           if (length*1000>25*duration) issue('Reading speed','Reading', (length*1000/duration).toFixed(1)+' visible characters per second.','Review against the audio. Allow more display time or split the cue at a pause.');
         }
         if (previous && cue.start < previous.start) issue('Out of order','Timing','Starts before the preceding cue.','Check the order of events against the cut.');
-        if (furthest) {
-          const gap=cue.start-furthest.end;
-          if (gap<42) issue(gap<0?'Overlap':'Short gap','Timing',gap<0?'Starts before cue block '+furthest.index+' has ended.':gap+' ms since the previous event ended.','Check the audio and leave at least 42 ms between events.');
-        }
-        if (duration>0 && (!furthest || cue.end>furthest.end)) furthest=cue;
         previous=cue;
       }
       return cue;
     });
-    return {cues,findings,cleaned};
+    // Compare timing on the playback timeline while keeping findings in source order.
+    const timeline = cues.filter(cue => cue.end > cue.start).sort((a,b) => a.start-b.start);
+    let furthest = null;
+    for (const cue of timeline) {
+      if (furthest) {
+        const gap = cue.start-furthest.end;
+        if (gap<42) addFinding(cue,gap<0?'Overlap':'Short gap','Timing',gap<0?'Starts before cue block '+furthest.index+' has ended.':gap+' ms since the previous event ended.','Check the audio and leave at least 42 ms between events.');
+      }
+      if (!furthest || cue.end>furthest.end) furthest=cue;
+    }
+    return {cues,findings:findingsByCue.flat(),cleaned};
   }
   function rewrap(text) {
     const report=scan(text);
