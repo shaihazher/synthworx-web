@@ -5,6 +5,8 @@
     See how the receipt changes when the same form confirmation leads to a
     different inbox result.
   </p>
+  <!-- Install the choice handler before the buttons can receive input. -->
+  <script src="sample.js"></script>
   <div class="seg" aria-label="Sample outcome">
     <button data-case="arrived" aria-pressed="true">Arrived</button
     ><button data-case="missing" aria-pressed="false">Missing</button
@@ -15,8 +17,7 @@
   <div id="sample"></div>
   <div class="actions">
     <a href="desk" class="button">Make your first receipt free</a
-    ><button id="print" class="quiet">Print sample</button>
+    ><button id="print" class="quiet" disabled>Print sample</button>
   </div>
 </section>
-<script src="sample.js" type="module"></script>
 </main><footer class="footer"><div class="wrap footrow"><p>Arrival Slip by <a href="/">Synthworx</a></p><nav aria-label="Support"><a href="/feedback/arrival-slip" target="_blank" rel="noopener noreferrer">Give feedback</a><a href="support">Support &amp; billing</a><a href="terms">Terms &amp; privacy</a></nav></div></footer></body></html>
