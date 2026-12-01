@@ -56,6 +56,18 @@ const types = {
   woff2: "font/woff2",
   txt: "text/plain; charset=utf-8",
 };
+function withChannelLinks(html, base, channel) {
+  return html.replace(/(<a\b[^>]*?\shref=")([^"]+)"/g, (original, prefix, href) => {
+    if (href.startsWith("#")) return original;
+    const target = new URL(href.replaceAll("&amp;", "&"), base);
+    if (target.origin !== base.origin || !target.pathname.startsWith(mount)) return original;
+    const page = target.pathname.slice(mount.length) || "index";
+    if (page !== "buy" && !pages.has(page)) return original;
+    target.searchParams.set("src", channel);
+    const path = target.pathname + target.search + target.hash;
+    return prefix + path.replaceAll("&", "&amp;") + '"';
+  });
+}
 function issue(status, message) {
   return Object.assign(Error(message), { status });
 }
@@ -370,7 +382,12 @@ export function createArrivalSite(options = {}) {
             ? part
             : null;
       if (!file) throw issue(404, "Page unavailable.");
-      const bytes = await readFile(join(publicDir, file));
+      let bytes = await readFile(join(publicDir, file));
+      const channel = u.searchParams.get("src");
+      if (pages.has(page) && channels.has(channel)) {
+        const html = withChannelLinks(bytes.toString("utf8"), new URL(mount, origin), channel);
+        bytes = Buffer.from(html);
+      }
       res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
       if (file.endsWith(".zip"))
         res.setHeader(

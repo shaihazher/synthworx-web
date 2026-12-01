@@ -14,6 +14,7 @@ try {
     sessionStorage.setItem("arrival-source", incoming);
 } catch {}
 export function source() {
+  if (valid.includes(incoming)) return incoming;
   try {
     return sessionStorage.getItem("arrival-source") || "direct";
   } catch {
