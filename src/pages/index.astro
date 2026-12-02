@@ -17,13 +17,53 @@ const steps = [
 ];
 
 const examples = [
-  'Website enquiries arrive late, or never reach the right person.',
-  'Staff copy the same details from one system into another by hand.',
-  'Customers wait days for a reply or a quote.',
-  'Month-end reports take a week to put together.',
-  'Orders, bookings or invoices slip through the cracks.',
-  'A tool you pay for doesn’t do what you need, and nobody has time to sort it out.',
+  {
+    name: 'Harlow & Pine',
+    kind: 'Two-lawyer family law firm',
+    problem: 'People email asking for help and wait days for an answer. By then, many have hired another firm.',
+    fix: 'Every enquiry gets an instant reply with a link to book a call, and lands in one shared inbox with a same-day reminder.',
+  },
+  {
+    name: 'Quill Street Tax',
+    kind: 'Six-person accounting practice',
+    problem: 'Every spring the team spends weeks emailing clients for the same missing documents.',
+    fix: 'Each client gets a checklist link that reminds them on its own. Their uploads go straight into the right folder.',
+  },
+  {
+    name: 'Ember Room Yoga',
+    kind: 'Yoga studio',
+    problem: 'People ask about memberships on Instagram and get an answer a day later, or never.',
+    fix: 'Instagram, Facebook, email and the website all feed one inbox. Each message gets an instant reply and a follow-up task for staff.',
+  },
+  {
+    name: 'Tidewater Candle Co.',
+    kind: 'Online shop on Shopify',
+    problem: 'Every month someone types the payouts, fees and gift cards into QuickBooks by hand.',
+    fix: 'A sync that books every payout correctly, including the odd cases the standard connector gets wrong.',
+  },
+  {
+    name: 'Bluebird Plumbing',
+    kind: 'Plumbing and heating company',
+    problem: 'When the crew is on a job or it’s after six, calls go to voicemail and the customer rings the next plumber.',
+    fix: 'Every missed call gets a text within a minute, with a link to book a slot in the job calendar.',
+  },
+  {
+    name: 'Cardinal Supply',
+    kind: 'Wholesale distributor',
+    problem: 'Customers email orders as PDFs, each in a different layout, and someone types every one into the order system.',
+    fix: 'Orders are read from the email, matched to the right product codes and wait for one click to approve.',
+  },
 ];
+
+const sources = [
+  { topic: 'Law firms that don’t answer enquiries', label: 'Clio’s 2024 secret-shopper test of law firms, reported by Above the Law', href: 'https://abovethelaw.com/2024/10/law-firms-failing-at-the-single-most-basic-lawyering-task/' },
+  { topic: 'Accountants chasing client documents', label: 'Accounting Today on tax-season document collection', href: 'https://www.accountingtoday.com/how-to-cut-tax-season-intake-chaos-and-get-client-documents-in-faster' },
+  { topic: 'Fitness businesses not replying to enquiries', label: 'Keepme’s 2024 mystery-shop of 45 North American fitness brands', href: 'https://www.keepme.ai/case-studies/north-america-fitness-industry-study' },
+  { topic: 'Shopify payouts typed into QuickBooks', label: 'A shop owner on the Shopify Community', href: 'https://community.shopify.com/t/bookkeeping-is-there-an-easier-way/371583' },
+  { topic: 'Missed calls in home services', label: 'ServiceTitan on a plumbing company’s missed calls', href: 'https://www.servicetitan.com/blog/bill-joplins-superior-plumbing-ai-virtual-agent' },
+  { topic: 'PDF orders typed in by hand', label: 'SPS Commerce case study on AGF Manufacturing', href: 'https://www.spscommerce.com/resources/how-agf-manufacturing-transformed/' },
+];
+
 ---
 <Portfolio>
   <div class="wrap">
@@ -71,14 +111,32 @@ const examples = [
     <section class="any" aria-labelledby="any-title">
       <div class="any-intro">
         <h2 id="any-title">Any business. <em>Any problem.</em></h2>
-        <p>Shops, clinics, agencies, builders, software companies, firms of five people or five hundred. If something keeps costing you time, money or customers, tell us about it. If we can’t help, we’ll say so.</p>
+        <p>Shops, clinics, firms, trades, studios, suppliers, with five people or five hundred. If something keeps costing you time, money or customers, tell us about it. If we can’t help, we’ll say so.</p>
       </div>
-      <div class="any-list">
-        <p class="kicker">Problems like these</p>
-        <ul>
-          {examples.map(example => <li>{example}</li>)}
+      <div class="any-examples">
+        <p class="kicker">Made-up businesses with real problems</p>
+        <ul class="cases">
+          {examples.map(example => (
+            <li class="case">
+              <p class="case-tag">Made-up example</p>
+              <h3>{example.name}</h3>
+              <p class="case-kind">{example.kind}</p>
+              <p class="case-label">The problem</p>
+              <p class="case-problem">{example.problem}</p>
+              <p class="case-label">What we’d do</p>
+              <p>{example.fix}</p>
+            </li>
+          ))}
         </ul>
-        <p class="any-note">These are only examples. Your problem doesn’t need to look like any of them.</p>
+        <p class="any-note">These businesses are made up, and any likeness to a real one is a coincidence. The problems are real: each one comes up again and again in businesses of that kind. Yours doesn’t need to look like any of them.</p>
+        <details class="any-sources">
+          <summary>Where these problems come from</summary>
+          <ul>
+            {sources.map(source => (
+              <li>{source.topic}: <a href={source.href} rel="noopener" target="_blank">{source.label}</a></li>
+            ))}
+          </ul>
+        </details>
       </div>
     </section>
 
