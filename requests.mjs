@@ -29,30 +29,32 @@ export async function acceptRequest(req, res, notify) {
       throw formError(405, 'Use the form on synthworx.com to tell us about your problem.');
     }
     const fields = await readWebsiteForm(req);
-    // The hidden "website" field is a trap for automated submissions.
-    if (!fields.get('website')) {
-      const record = {};
-      for (const [key, { limit, required }] of Object.entries(requestFields)) {
-        const values = fields.getAll(key);
-        const value = values[0]?.trim() || '';
-        if (values.length > 1 || value.length > limit || value.includes('\0') || (required && !value)) {
-          throw formError(422, key === 'problem'
-            ? 'Please describe the problem in up to 4,000 characters.'
-            : 'Please fill in your name, email and business name.');
-        }
-        record[key] = value;
+    // The hidden "website" field catches most automated submissions. Browser autofill
+    // or a password manager can also fill it, so a filled trap is kept and flagged,
+    // never silently dropped.
+    const possibleSpam = Boolean(fields.get('website')?.trim());
+    const record = {};
+    for (const [key, { limit, required }] of Object.entries(requestFields)) {
+      const values = fields.getAll(key);
+      const value = values[0]?.trim() || '';
+      if (values.length > 1 || value.length > limit || value.includes('\0') || (required && !value)) {
+        throw formError(422, key === 'problem'
+          ? 'Please describe the problem in up to 4,000 characters.'
+          : 'Please fill in your name, email and business name.');
       }
-      if (!emailPattern.test(record.email)) throw formError(422, 'Please check your email address.');
-      takeSubmissionSlot(req, 'request');
-      const directory = requestDirectory();
-      if (!directory) throw Error('Request storage unavailable');
-      const id = randomUUID();
-      await saveInquiry(directory, {
-        id, received: new Date().toISOString(), type: 'request', ...record, notification: { status: 'pending' },
-      });
-      if (notify) void notify();
-      console.info('Business request received', id);
+      record[key] = value;
     }
+    if (!emailPattern.test(record.email)) throw formError(422, 'Please check your email address.');
+    takeSubmissionSlot(req, 'request');
+    const directory = requestDirectory();
+    if (!directory) throw Error('Request storage unavailable');
+    const id = randomUUID();
+    await saveInquiry(directory, {
+      id, received: new Date().toISOString(), type: 'request', ...record,
+      ...(possibleSpam && { possibleSpam: true }), notification: { status: 'pending' },
+    });
+    if (notify) void notify();
+    console.info('Business request received', id, possibleSpam ? '(possible spam)' : '');
     if (json) {
       res.writeHead(201, { 'Content-Type': 'application/json; charset=utf-8' });
       res.end(JSON.stringify({ ok: true, message: 'Thank you. We received your request.' }));

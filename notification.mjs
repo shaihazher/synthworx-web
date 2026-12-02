@@ -43,9 +43,10 @@ async function accessToken() {
 export function notificationFor(record) {
   const oneLine = text => text.replace(/[\x00-\x1f\x7f]/g, ' ');
   if (record.type === 'request') return {
-    subject: 'New request from ' + oneLine(record.business) + ' — ' + oneLine(record.name),
+    subject: (record.possibleSpam ? 'Possible spam: ' : '') + 'New request from ' + oneLine(record.business) + ' — ' + oneLine(record.name),
     content: [
       'A business asked for help on synthworx.com.', '',
+      ...(record.possibleSpam ? ['This request filled in a hidden anti-spam field. It may be automated, or the sender’s browser may have filled the field by itself. Read it before deciding.', ''] : []),
       'Business: ' + record.business,
       'Website: ' + (record.site || 'not given'),
       'Name: ' + record.name,

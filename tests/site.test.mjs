@@ -40,20 +40,29 @@ test('business requests are stored durably, rejected when invalid and emailed wi
   assert.equal((await send({ ...data, business: '' })).status, 422);
   assert.equal((await send({ ...data, problem: 'x'.repeat(4001) })).status, 422);
   assert.equal((await send(data, { Origin: 'https://unrelated.example' })).status, 403);
-  assert.equal((await send({ ...data, website: 'bot' })).status, 201);
   assert.deepEqual(await readdir(dir), []);
   assert.equal(notified, 0);
   assert.equal((await send(data)).status, 201);
   const files = await readdir(dir);
   assert.equal(files.length, 1);
   const record = JSON.parse(await readFile(path.join(dir, files[0])));
+  assert.equal(record.possibleSpam, undefined);
   assert.equal(record.type, 'request');
   assert.equal(record.problem, data.problem);
   assert.equal(record.notification.status, 'pending');
   assert.equal(notified, 1);
   assert.equal((await send(data, { Accept: 'text/html' })).headers.get('location'), '/received');
   const mail = notificationFor(record);
-  assert.match(mail.subject, /Example Bakery/);
+  assert.match(mail.subject, /^New request from Example Bakery/);
+  // A filled hidden field (a bot, or browser autofill) is kept and flagged, never dropped.
+  const before = new Set(await readdir(dir));
+  assert.equal((await send({ ...data, website: 'autofilled.example' })).status, 201);
+  const trapped = (await readdir(dir)).filter(file => !before.has(file));
+  assert.equal(trapped.length, 1);
+  const flagged = JSON.parse(await readFile(path.join(dir, trapped[0])));
+  assert.equal(flagged.possibleSpam, true);
+  assert.equal(notified, 3);
+  assert.match(notificationFor(flagged).subject, /^Possible spam: New request from Example Bakery/);
   for (const value of [data.name, data.email, data.business, data.problem, record.id]) assert.ok(mail.content.includes(value), value);
 });
 
