@@ -40,8 +40,23 @@ async function accessToken() {
   return token;
 }
 
-async function sendNotification(record) {
-  const note = record.type === 'feedback' ? {
+export function notificationFor(record) {
+  const oneLine = text => text.replace(/[\x00-\x1f\x7f]/g, ' ');
+  if (record.type === 'request') return {
+    subject: 'New request from ' + oneLine(record.business) + ' — ' + oneLine(record.name),
+    content: [
+      'A business asked for help on synthworx.com.', '',
+      'Business: ' + record.business,
+      'Website: ' + (record.site || 'not given'),
+      'Name: ' + record.name,
+      'Email: ' + record.email, '',
+      'Their problem:', record.problem, '',
+      'Reply to ' + record.email + ' to follow up.',
+      'Received: ' + record.received,
+      'Request ID: ' + record.id
+    ].join('\n')
+  };
+  return record.type === 'feedback' ? {
     subject: record.product + ' feedback',
     content: [
       'Feedback submitted on synthworx.com for ' + record.product + '.', '',
@@ -57,6 +72,10 @@ async function sendNotification(record) {
       '', 'Write to ' + record.email + ' to follow up.', 'Inquiry ID: ' + record.id
     ].join('\n')
   };
+}
+
+async function sendNotification(record) {
+  const note = notificationFor(record);
   const body = { fromAddress: mailbox, toAddress: mailbox, mailFormat: 'plaintext', ...note };
   const url = 'https://mail.zoho.in/api/accounts/' + process.env.ZOHO_ACCOUNT_ID + '/messages';
   const response = await fetch(url, {

@@ -13,11 +13,11 @@ test('Caption Desk email links identify the product in the shared mailbox', asyn
   }
 });
 
-test('the film site links to the branded scanner, intake and existing checkouts', async () => {
+test('the Caption Desk site links to its scanner, intake and existing checkouts, and the home page does not link to it', async () => {
   const home = await readFile('dist/index.html', 'utf8');
   const desk = await readFile('dist/caption-desk/index.html', 'utf8');
   const plans = await readFile('dist/caption-desk/desk.html', 'utf8');
-  assert.match(home, /href="\/caption-desk"/);
+  assert.doesNotMatch(home, /href="\/caption-desk/);
   assert.match(desk, /href="https:\/\/synthworx.com\/caption-desk"/);
   assert.match(desk, /src="\/caption-desk\/scan.js"/);
   assert.match(plans, /href="\/caption-desk\/intake\?service=pilot"/);

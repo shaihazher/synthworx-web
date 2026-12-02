@@ -1,19 +1,17 @@
 # Synthworx
 
-The product index at https://synthworx.com lists the active Synthworx products by name and task. Product names, descriptions and destinations are maintained in `src/data/products.ts`. The independent film release service and its case studies live at https://synthworx.com/audience-cut. The site runs Astro with a Node server on the existing synthworx-site Railway service. Push the tested site to main to deploy.
+The home page at https://synthworx.com offers the Synthworx service: we fix problems for businesses of every kind. It explains how the service works and carries the request form. The home page, menu and footer don't link to any product. Each product keeps its own site at its existing address (for example /arrival-slip/, /caption-desk, /federal-desk/, /outcome-prompt/, /culture-register/ and /audience-cut), and Pikki Jobs stays at https://pikki.synthworx.com. The site runs Astro with a Node server on the existing synthworx-site Railway service. Push the tested site to main to deploy.
 
-Run npm ci, npm run check, npm run build and npm test. For a local production preview set PORT and INQUIRY_DIR to a private temporary directory before running npm start.
+Run npm ci, npm run check, npm run build and npm test. For a local production preview set PORT, INQUIRY_DIR, REQUEST_DIR and FEEDBACK_DIR to private temporary directories before running npm start.
 
-## Homepage artwork
+## Business requests
 
-The [index-box cover](src/assets/portfolio/card-index.webp) was made with the built-in ImageGen tool. The product cards use the Arrival Slip receipt, Caption Desk station photograph, and Pikki bird from their respective sites. The résumé and prompt excerpts are typeset from those products’ published examples.
+The home page form posts to /requests (`requests.mjs`). The server saves each request as a private JSON file on the synthworx-site production volume at /data/business-requests and only then shows the visitor the /received page. It then emails the request to hello@synthworx.com through Zoho Mail with the subject `New request from <business> — <name>`. A single worker retries a failed email every few minutes, including after restarts, until Zoho accepts it. Each record shows `notification.status` as pending or sent. To list or read requests:
 
-<details>
-<summary>Generation prompt for the index-box cover</summary>
+    railway ssh -- ls -lt /data/business-requests
+    railway ssh -- cat /data/business-requests/RECORD-ID.json
 
-Create a photorealistic editorial studio photograph for the hero of an independent software studio’s product index. Landscape 3:2. The single subject is a beautiful vintage vermilion-orange painted steel desktop index-card file, open at the top, full of warm ivory index cards with six staggered large stagger-cut tab dividers in deep cobalt blue, wine red, ochre yellow, forest green, pale lavender, and burnt orange. A real, three-dimensional mid-century office object with subtly worn powder coat, crisp folded edges. Three-quarter front view from a little above, seeing the forward face and right side, a small blackened brass rectangular label holder on the front with a small ivory insert neatly typeset 'INDEX' in plain uppercase black. The open container has no lid in the frame. The stepped tabs are clearly visible peeking out in depth, unmarked. Object centered, entire object visible with generous neutral breathing room all around; object fills about 72% of image width. It rests on a continuous matte, very light warm putty-gray studio sweep, no horizon line. Directional daylight from upper left, a gentle but distinct soft shadow cast to the right. Physical paper fibres and matte painted steel with fine subtle film grain. Balanced sophisticated print-catalogue product photography, restrained, confident color and convincing realism. No other objects, no people, no illustration, no decorative graphics, no watermark, no captions.
-
-</details>
+Reply to the sender from hello@synthworx.com. The form never adds anyone to a mailing list.
 
 ## Product feedback
 
@@ -21,11 +19,11 @@ Both the daily and weekly product operators use the [feedback review procedure](
 
 Read new notes in the **Inbox** of hello@synthworx.com in [Zoho Mail](https://mail.zoho.in/). Website notes use the subject `<product name> feedback` and include the reply address when the sender supplies one. A company-sent form notification is an internal copy. Use the reply email in its body to contact the writer. Pikki and Culture Register also receive direct email from users. Outcome Prompt's one-click ratings remain in its aggregate product metrics.
 
-The product index links to /feedback. Product-specific links preselect the destination. The server saves notes privately on the attached Railway volume before confirming receipt, then queues a Zoho notification with retries. In the synthworx-site service, use `railway ssh -- ls -lt /data/product-feedback` to find a note by its ID. Federal Evidence Desk's own form keeps its existing records in `/data/federal-evidence-desk/feedback`, sends new notes to the same mailbox and still appears in that product's private site snapshot. To test the shared form locally, set FEEDBACK_DIR to a private temporary directory.
+Product sites link to /feedback/<product>, which preselects the destination. The main site no longer links to /feedback. The server saves notes privately on the attached Railway volume before confirming receipt, then queues a Zoho notification with retries. In the synthworx-site service, use `railway ssh -- ls -lt /data/product-feedback` to find a note by its ID. Federal Evidence Desk's own form keeps its existing records in `/data/federal-evidence-desk/feedback`, sends new notes to the same mailbox and still appears in that product's private site snapshot. To test the shared form locally, set FEEDBACK_DIR to a private temporary directory.
 
-## Contact inbox
+## Audience Cut inbox
 
-The form posts to /inquiries. Each accepted inquiry is a private JSON file on the synthworx-site production volume at /data/audience-cut. The server confirms a submission only after writing and syncing the file. Review the inbox in the linked service with:
+The Audience Cut form posts to /inquiries. Each accepted inquiry is a private JSON file on the synthworx-site production volume at /data/audience-cut. The server confirms a submission only after writing and syncing the file. Review the inbox in the linked service with:
 
     railway ssh -- ls -lt /data/audience-cut
     railway ssh -- cat /data/audience-cut/RECORD-ID.json

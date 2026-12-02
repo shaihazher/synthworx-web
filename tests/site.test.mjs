@@ -6,27 +6,57 @@ import path from 'node:path';
 import http from 'node:http';
 import {acceptInquiry} from '../inquiries.mjs';
 
-test('the portfolio links directly to each product from both the name and task indexes', async () => {
-  const home = await readFile('dist/index.html', 'utf8');
-  const destinations = [
-    ['/arrival-slip/?src=referral', 'Arrival Slip'],
-    ['/caption-desk', 'Caption Desk'],
-    ['/federal-desk/?src=synthworx', 'Federal Evidence Desk'],
-    ['/outcome-prompt/?src=synthworx', 'Outcome Prompt'],
-    ['https://pikki.synthworx.com/?utm_source=synthworx&amp;utm_campaign=product-index', 'Pikki Jobs'],
-  ];
-  for (const [href, name] of destinations) {
-    assert.ok(home.includes(name), name);
-    assert.equal(home.split(`href="${href}"`).length - 1, 2, name);
+test('the home page explains the service, offers the request form and links to no product', async () => {
+  const pages = ['index.html', 'privacy/index.html', 'terms/index.html', 'received/index.html', '404.html'];
+  for (const page of pages) {
+    const html = await readFile('dist/' + page, 'utf8');
+    for (const product of ['/arrival-slip', '/caption-desk', '/federal-desk', '/outcome-prompt', 'pikki.synthworx.com', '/culture-register', '/audience-cut', '/feedback']) {
+      assert.doesNotMatch(html, new RegExp('href="[^"]*' + product.replace(/[.\/]/g, '\\$&')), page + ' links to ' + product);
+    }
   }
-  const nameIndex = home.match(/<nav class="name-index"[^>]*>([\s\S]*?)<\/nav>/)[1];
-  for (const name of ['Audience Cut', 'Culture Register']) assert.ok(nameIndex.includes(name), name);
-  assert.ok(home.includes('href="/audience-cut"'));
-  assert.ok(home.includes('href="/culture-register/?src=homepage"'));
-  assert.doesNotMatch(home, /offhours/i);
+  const home = await readFile('dist/index.html', 'utf8');
+  for (const term of ['Tell us what’s', 'How it works', 'Any business.', 'action="/requests"', 'name="problem"', 'name="business"', 'name="email"', 'href="/#request"']) {
+    assert.ok(home.includes(term), term);
+  }
+  assert.doesNotMatch(home, /product index|offhours/i);
   assert.doesNotMatch(await readFile('dist/robots.txt', 'utf8'), /offhours/i);
   assert.match(home, /<link rel="canonical" href="https:\/\/synthworx\.com\/"\s*\/?>/);
 });
+
+test('business requests are stored durably, rejected when invalid and emailed with every field', async t => {
+  const { acceptRequest } = await import('../requests.mjs');
+  const { notificationFor } = await import('../notification.mjs');
+  const dir = await mkdtemp(path.join(tmpdir(), 'business-request-'));
+  process.env.REQUEST_DIR = dir;
+  let notified = 0;
+  const server = http.createServer((req, res) => acceptRequest(req, res, () => notified++));
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  t.after(async () => { delete process.env.REQUEST_DIR; await new Promise(r => server.close(r)); await rm(dir, { recursive: true, force: true }); });
+  const url = 'http://127.0.0.1:' + server.address().port + '/requests';
+  const send = (params, extra = {}) => fetch(url, { method: 'POST', redirect: 'manual', headers: { Accept: 'application/json', ...extra }, body: new URLSearchParams(params) });
+  const data = { name: 'QA', email: 'qa@example.org', business: 'Example Bakery', site: '', problem: 'Orders from the website reach us a day late.' };
+  assert.equal((await send({ ...data, email: 'wrong' })).status, 422);
+  assert.equal((await send({ ...data, problem: ' ' })).status, 422);
+  assert.equal((await send({ ...data, business: '' })).status, 422);
+  assert.equal((await send({ ...data, problem: 'x'.repeat(4001) })).status, 422);
+  assert.equal((await send(data, { Origin: 'https://unrelated.example' })).status, 403);
+  assert.equal((await send({ ...data, website: 'bot' })).status, 201);
+  assert.deepEqual(await readdir(dir), []);
+  assert.equal(notified, 0);
+  assert.equal((await send(data)).status, 201);
+  const files = await readdir(dir);
+  assert.equal(files.length, 1);
+  const record = JSON.parse(await readFile(path.join(dir, files[0])));
+  assert.equal(record.type, 'request');
+  assert.equal(record.problem, data.problem);
+  assert.equal(record.notification.status, 'pending');
+  assert.equal(notified, 1);
+  assert.equal((await send(data, { Accept: 'text/html' })).headers.get('location'), '/received');
+  const mail = notificationFor(record);
+  assert.match(mail.subject, /Example Bakery/);
+  for (const value of [data.name, data.email, data.business, data.problem, record.id]) assert.ok(mail.content.includes(value), value);
+});
+
 test('release brief, contact form, artwork and supporting pages are available', async()=>{
  const home=await readFile('dist/audience-cut/index.html','utf8');
  for(const term of ['Audience Cut','Lights Out','It Comes at Night','id="it-comes-at-night"','href="#it-comes-at-night"','1 hour 20 minutes','$1,500','/inquiries','03:04','name="decision"']) assert.ok(home.includes(term),term);

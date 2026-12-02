@@ -14,6 +14,7 @@ const serveOutcomePrompt = createOutcomeSite();
 import { join } from 'node:path';
 import { inboxDirectory, notificationWorker } from './notification.mjs';
 import { acceptFeedback, feedbackDirectory } from './feedback.mjs';
+import { acceptRequest, requestDirectory } from './requests.mjs';
 
 function startNotifications(directory) {
   if (!directory || !(process.env.ZOHO_ACCOUNT_ID || process.env.RAILWAY_ENVIRONMENT)) return;
@@ -24,6 +25,7 @@ function startNotifications(directory) {
 }
 const notify = startNotifications(inboxDirectory());
 const notifyFeedback = startNotifications(feedbackDirectory());
+const notifyRequests = startNotifications(requestDirectory());
 const federalState = process.env.FEDERAL_DESK_DATA || join(process.env.RAILWAY_VOLUME_MOUNT_PATH || '/data', 'federal-evidence-desk');
 const serveFederalDesk = createFederalDesk({ state: federalState, notifyFeedback: startNotifications(join(federalState, 'feedback')) });
 
@@ -41,11 +43,10 @@ const server = http.createServer((request, response) => {
     return;
   }
 
-  // Sending domain: appsynthworx.com is used for outbound email. If it points at
-  // this service, direct visitors to the Audience Cut landing page.
+  // Former outbound sending domain. If it points at this service, open the home page.
   const sendingHosts = new Set(['appsynthworx.com', 'www.appsynthworx.com']);
   if (sendingHosts.has(host)) {
-    response.writeHead(301, { Location: `https://${canonicalHost}/audience-cut` });
+    response.writeHead(301, { Location: `https://${canonicalHost}/` });
     response.end();
     return;
   }
@@ -94,6 +95,10 @@ const server = http.createServer((request, response) => {
     return;
   }
 
+  if (pathname === '/requests') {
+    void acceptRequest(request, response, notifyRequests);
+    return;
+  }
   if (pathname === '/feedback/submit') {
     void acceptFeedback(request, response, notifyFeedback);
     return;
@@ -113,7 +118,7 @@ const server = http.createServer((request, response) => {
     response.end();
     return;
   }
-  const retired = { contact: '/audience-cut#contact', services: '/audience-cut#service', work: '/audience-cut#case-study', proof: '/audience-cut#case-study', security: '/privacy', automation: '/', products: '/#products', about: '/', notes: '/' };
+  const retired = { contact: '/#request', services: '/#how', work: '/', proof: '/', security: '/privacy', automation: '/', products: '/', about: '/', notes: '/' };
   const section = pathname.split('/')[1];
   if (Object.hasOwn(retired, section)) {
     response.writeHead(301, { Location: retired[section] });
