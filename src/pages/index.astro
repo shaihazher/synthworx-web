@@ -20,20 +20,20 @@ const examples = [
   {
     name: 'Harlow & Pine',
     kind: 'Two-lawyer family law firm',
-    problem: 'People email asking for help and wait days for an answer. By then, many have hired another firm.',
-    fix: 'Every enquiry gets an instant reply with a link to book a call, and lands in one shared inbox with a same-day reminder.',
+    problem: 'People call asking for help and get voicemail. Many hang up and ring the next firm.',
+    fix: 'Every missed call gets a text within a minute with a link to book a call, and every enquiry lands in one list with a same-day reminder.',
   },
   {
     name: 'Quill Street Tax',
     kind: 'Six-person accounting practice',
-    problem: 'Every spring the team spends weeks emailing clients for the same missing documents.',
-    fix: 'Each client gets a checklist link that reminds them on its own. Their uploads go straight into the right folder.',
+    problem: 'Every tax season the team spends weeks chasing clients for the same missing or wrong documents.',
+    fix: 'Each client gets their own checklist link that reminds them on its own. Their uploads go straight into the right folder.',
   },
   {
-    name: 'Ember Room Yoga',
-    kind: 'Yoga studio',
-    problem: 'People ask about memberships on Instagram and get an answer a day later, or never.',
-    fix: 'Instagram, Facebook, email and the website all feed one inbox. Each message gets an instant reply and a follow-up task for staff.',
+    name: 'Ember Room Fitness',
+    kind: 'Small neighbourhood gym',
+    problem: 'Enquiries and free-trial visitors get followed up only when someone remembers. Many never come back.',
+    fix: 'Every enquiry gets an instant reply, every trial visitor gets a text after class, and staff get a daily list of who to call.',
   },
   {
     name: 'Tidewater Candle Co.',
@@ -44,7 +44,7 @@ const examples = [
   {
     name: 'Bluebird Plumbing',
     kind: 'Plumbing and heating company',
-    problem: 'When the crew is on a job or it’s after six, calls go to voicemail and the customer rings the next plumber.',
+    problem: 'When the crew is on a job, calls go to voicemail. Someone with a leak often just rings the next plumber.',
     fix: 'Every missed call gets a text within a minute, with a link to book a slot in the job calendar.',
   },
   {
@@ -56,12 +56,48 @@ const examples = [
 ];
 
 const sources = [
-  { topic: 'Law firms that don’t answer enquiries', label: 'Clio’s 2024 secret-shopper test of law firms, reported by Above the Law', href: 'https://abovethelaw.com/2024/10/law-firms-failing-at-the-single-most-basic-lawyering-task/' },
-  { topic: 'Accountants chasing client documents', label: 'Accounting Today on tax-season document collection', href: 'https://www.accountingtoday.com/how-to-cut-tax-season-intake-chaos-and-get-client-documents-in-faster' },
-  { topic: 'Fitness businesses not replying to enquiries', label: 'Keepme’s 2024 mystery-shop of 45 North American fitness brands', href: 'https://www.keepme.ai/case-studies/north-america-fitness-industry-study' },
-  { topic: 'Shopify payouts typed into QuickBooks', label: 'A shop owner on the Shopify Community', href: 'https://community.shopify.com/t/bookkeeping-is-there-an-easier-way/371583' },
-  { topic: 'Missed calls in home services', label: 'ServiceTitan on a plumbing company’s missed calls', href: 'https://www.servicetitan.com/blog/bill-joplins-superior-plumbing-ai-virtual-agent' },
-  { topic: 'PDF orders typed in by hand', label: 'SPS Commerce case study on AGF Manufacturing', href: 'https://www.spscommerce.com/resources/how-agf-manufacturing-transformed/' },
+  {
+    topic: 'Law firms missing calls',
+    links: [
+      { label: 'a small firm counts its missed intake calls (r/LawFirm)', href: 'https://www.reddit.com/r/LawFirm/comments/1py4kva/2025_phone_intake_stats_for_a_small_pi_firm/' },
+      { label: 'Clio’s 2024 secret-shopper test of law firms, reported by Above the Law', href: 'https://abovethelaw.com/2024/10/law-firms-failing-at-the-single-most-basic-lawyering-task/' },
+    ],
+  },
+  {
+    topic: 'Accountants chasing documents',
+    links: [
+      { label: 'tax preparers on clients who don’t send documents (r/taxpros)', href: 'https://www.reddit.com/r/taxpros/comments/1rjtmjm/why_are_clients_so_bad_at_sending_documents/' },
+      { label: 'Accounting Today on tax-season document collection', href: 'https://www.accountingtoday.com/how-to-cut-tax-season-intake-chaos-and-get-client-documents-in-faster' },
+    ],
+  },
+  {
+    topic: 'Gyms following up by memory',
+    links: [
+      { label: 'a gym owner on following up with trial members (r/gymowner)', href: 'https://www.reddit.com/r/gymowner/comments/1y8bcle/how_are_you_following_up_with_trial_members_is_a/' },
+      { label: 'Keepme’s 2024 mystery-shop of 45 North American fitness brands', href: 'https://www.keepme.ai/case-studies/north-america-fitness-industry-study' },
+    ],
+  },
+  {
+    topic: 'Shopify payouts typed into QuickBooks',
+    links: [
+      { label: 'a Shopify owner entering sales, fees and gift cards by hand (r/QuickBooks)', href: 'https://www.reddit.com/r/QuickBooks/comments/1kexrmo/manual_shopify_data_entry/' },
+      { label: 'a shop owner on the Shopify Community', href: 'https://community.shopify.com/t/bookkeeping-is-there-an-easier-way/371583' },
+    ],
+  },
+  {
+    topic: 'Plumbers missing calls on the job',
+    links: [
+      { label: 'plumbing business owners on missed calls (r/Plumbing)', href: 'https://www.reddit.com/r/Plumbing/comments/1r5kpbl/plumbing_business_owners_how_do_you_handle_missed/' },
+      { label: 'a former plumbing company owner on what missed calls cost (r/smallbusiness)', href: 'https://www.reddit.com/r/smallbusiness/comments/1y5dlz8/how_do_you_handle_calls_you_miss_while_youre_on_a/' },
+    ],
+  },
+  {
+    topic: 'PDF orders typed in by hand',
+    links: [
+      { label: 'NetSuite users on hundreds of customer order formats (r/Netsuite)', href: 'https://www.reddit.com/r/Netsuite/comments/1q5ixux/automated_pdf_to_sales_order/' },
+      { label: 'SPS Commerce case study on AGF Manufacturing', href: 'https://www.spscommerce.com/resources/how-agf-manufacturing-transformed/' },
+    ],
+  },
 ];
 
 ---
@@ -133,7 +169,9 @@ const sources = [
           <summary>Where these problems come from</summary>
           <ul>
             {sources.map(source => (
-              <li>{source.topic}: <a href={source.href} rel="noopener" target="_blank">{source.label}</a></li>
+              <li>{source.topic}: {source.links.map((link, index) => (
+                <>{index > 0 && '; '}<a href={link.href} rel="noopener" target="_blank">{link.label}</a></>
+              ))}</li>
             ))}
           </ul>
         </details>
