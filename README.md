@@ -1,6 +1,6 @@
 # Synthworx
 
-The home page at https://synthworx.com offers the Synthworx service: we fix problems for businesses of every kind. It explains how the service works and carries the request form. The home page, menu and footer don't link to any product. Each product keeps its own site at its existing address (for example /arrival-slip/, /caption-desk, /federal-desk/, /outcome-prompt/, /culture-register/ and /audience-cut), and Pikki Jobs stays at https://pikki.synthworx.com. The site runs Astro with a Node server on the existing synthworx-site Railway service. Push the tested site to main to deploy.
+The home page at https://synthworx.com offers the Synthworx service: website inquiry testing for $149 or diagnosis, one agreed repair and a retest for $299. It explains how the service works and carries the request form. The home page, menu and footer don't link to any product. Each product keeps its own site at its existing address (for example /arrival-slip/, /caption-desk, /federal-desk/, /outcome-prompt/, /culture-register/ and /audience-cut), and Pikki Jobs stays at https://pikki.synthworx.com. The site runs Astro with a Node server on the existing synthworx-site Railway service. Push the tested site to main to deploy.
 
 Run npm ci, npm run check, npm run build and npm test. For a local production preview set PORT, INQUIRY_DIR, REQUEST_DIR and FEEDBACK_DIR to private temporary directories before running npm start.
 

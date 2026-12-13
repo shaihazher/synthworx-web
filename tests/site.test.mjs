@@ -15,7 +15,7 @@ test('the home page explains the service, offers the request form and links to n
     }
   }
   const home = await readFile('dist/index.html', 'utf8');
-  for (const term of ['Tell us what’s', 'How it works', 'Any business.', 'action="/requests"', 'name="problem"', 'name="business"', 'name="email"', 'href="/#request"']) {
+  for (const term of ['Where’s the lead?', 'How it works', '$149', '$299', 'id="pricing"', 'id="case"', 'name="site"', 'action="/requests"', 'name="problem"', 'name="business"', 'name="email"', 'href="/#request"']) {
     assert.ok(home.includes(term), term);
   }
   assert.doesNotMatch(home, /product index|offhours/i);

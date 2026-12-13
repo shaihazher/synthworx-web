@@ -1,192 +1,71 @@
 ---
 import Portfolio from '../layouts/Portfolio.astro';
-
-const steps = [
-  {
-    title: 'Tell us the problem',
-    text: 'Use the form below. A few plain sentences are enough: what goes wrong, how often, and what it costs you.',
-  },
-  {
-    title: 'Get a plan for your business',
-    text: 'We reply by email with what we would do, how long it would take and what it would cost. You decide. There is no obligation.',
-  },
-  {
-    title: 'We fix it',
-    text: 'If you say yes, we do the work and show you the result. The price is agreed before any work starts.',
-  },
-];
-
-const examples = [
-  {
-    name: 'Harlow & Pine',
-    kind: 'Two-lawyer family law firm',
-    problem: 'People call asking for help and get voicemail. Many hang up and ring the next firm.',
-    fix: 'Every missed call gets a text within a minute with a link to book a call, and every enquiry lands in one list with a same-day reminder.',
-  },
-  {
-    name: 'Quill Street Tax',
-    kind: 'Six-person accounting practice',
-    problem: 'Every tax season the team spends weeks chasing clients for the same missing or wrong documents.',
-    fix: 'Each client gets their own checklist link that reminds them on its own. Their uploads go straight into the right folder.',
-  },
-  {
-    name: 'Ember Room Fitness',
-    kind: 'Small neighbourhood gym',
-    problem: 'Enquiries and free-trial visitors get followed up only when someone remembers. Many never come back.',
-    fix: 'Every enquiry gets an instant reply, every trial visitor gets a text after class, and staff get a daily list of who to call.',
-  },
-  {
-    name: 'Tidewater Candle Co.',
-    kind: 'Online shop on Shopify',
-    problem: 'Every month someone types the payouts, fees and gift cards into QuickBooks by hand.',
-    fix: 'A sync that books every payout correctly, including the odd cases the standard connector gets wrong.',
-  },
-  {
-    name: 'Bluebird Plumbing',
-    kind: 'Plumbing and heating company',
-    problem: 'When the crew is on a job, calls go to voicemail. Someone with a leak often just rings the next plumber.',
-    fix: 'Every missed call gets a text within a minute, with a link to book a slot in the job calendar.',
-  },
-  {
-    name: 'Cardinal Supply',
-    kind: 'Wholesale distributor',
-    problem: 'Customers email orders as PDFs, each in a different layout, and someone types every one into the order system.',
-    fix: 'Orders are read from the email, matched to the right product codes and wait for one click to approve.',
-  },
-];
-
-const sources = [
-  {
-    topic: 'Law firms missing calls',
-    links: [
-      { label: 'a small firm counts its missed intake calls (r/LawFirm)', href: 'https://www.reddit.com/r/LawFirm/comments/1py4kva/2025_phone_intake_stats_for_a_small_pi_firm/' },
-      { label: 'Clio’s 2024 secret-shopper test of law firms, reported by Above the Law', href: 'https://abovethelaw.com/2024/10/law-firms-failing-at-the-single-most-basic-lawyering-task/' },
-    ],
-  },
-  {
-    topic: 'Accountants chasing documents',
-    links: [
-      { label: 'tax preparers on clients who don’t send documents (r/taxpros)', href: 'https://www.reddit.com/r/taxpros/comments/1rjtmjm/why_are_clients_so_bad_at_sending_documents/' },
-      { label: 'Accounting Today on tax-season document collection', href: 'https://www.accountingtoday.com/how-to-cut-tax-season-intake-chaos-and-get-client-documents-in-faster' },
-    ],
-  },
-  {
-    topic: 'Gyms following up by memory',
-    links: [
-      { label: 'a gym owner on following up with trial members (r/gymowner)', href: 'https://www.reddit.com/r/gymowner/comments/1y8bcle/how_are_you_following_up_with_trial_members_is_a/' },
-      { label: 'Keepme’s 2024 mystery-shop of 45 North American fitness brands', href: 'https://www.keepme.ai/case-studies/north-america-fitness-industry-study' },
-    ],
-  },
-  {
-    topic: 'Shopify payouts typed into QuickBooks',
-    links: [
-      { label: 'a Shopify owner entering sales, fees and gift cards by hand (r/QuickBooks)', href: 'https://www.reddit.com/r/QuickBooks/comments/1kexrmo/manual_shopify_data_entry/' },
-      { label: 'a shop owner on the Shopify Community', href: 'https://community.shopify.com/t/bookkeeping-is-there-an-easier-way/371583' },
-    ],
-  },
-  {
-    topic: 'Plumbers missing calls on the job',
-    links: [
-      { label: 'plumbing business owners on missed calls (r/Plumbing)', href: 'https://www.reddit.com/r/Plumbing/comments/1r5kpbl/plumbing_business_owners_how_do_you_handle_missed/' },
-      { label: 'a former plumbing company owner on what missed calls cost (r/smallbusiness)', href: 'https://www.reddit.com/r/smallbusiness/comments/1y5dlz8/how_do_you_handle_calls_you_miss_while_youre_on_a/' },
-    ],
-  },
-  {
-    topic: 'PDF orders typed in by hand',
-    links: [
-      { label: 'NetSuite users on hundreds of customer order formats (r/Netsuite)', href: 'https://www.reddit.com/r/Netsuite/comments/1q5ixux/automated_pdf_to_sales_order/' },
-      { label: 'SPS Commerce case study on AGF Manufacturing', href: 'https://www.spscommerce.com/resources/how-agf-manufacturing-transformed/' },
-    ],
-  },
-];
-
 ---
 <Portfolio>
   <div class="wrap">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="kicker">For businesses of every kind</p>
-        <h1 id="hero-title">Tell us what’s <em>not working.</em></h1>
-        <p class="hero-intro">Synthworx fixes problems that slow businesses down. Tell us about one problem in your business. We’ll reply with a plan written for you, and if you agree, we’ll fix it.</p>
+      <div>
+        <p class="kicker">Website inquiry testing &amp; repair</p>
+        <h1 id="hero-title">The form says <em>“Sent.”</em> <span>Where’s the lead?</span></h1>
+        <p class="hero-intro">We help agencies and businesses trace a test inquiry from a website form to the right inbox or CRM record. You see where it went wrong, what to fix and how to verify the repair.</p>
         <div class="hero-actions">
-          <a class="button" href="#request">Tell us your problem</a>
-          <a class="text-link" href="#how">How it works</a>
+          <a class="button" href="#request">Tell us what’s missing <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#pricing">See pricing from $149</a>
         </div>
       </div>
-      <figure class="ticket" aria-labelledby="ticket-caption">
-        <figcaption id="ticket-caption" class="ticket-label"><span>Example request</span><span>Plan before any work</span></figcaption>
-        <div class="ticket-row">
-          <p class="ticket-heading">The problem</p>
-          <p class="ticket-problem">“Every Monday, two of us spend the whole day copying orders into the accounts spreadsheet.”</p>
+      <figure class="trace">
+        <figcaption><span>Example test report</span><span>INQ &nbsp; 014</span></figcaption>
+        <div class="trace-body">
+          <h2>Quote request</h2>
+          <ol>
+            <li><b>Website form</b><span>Accepted</span><p>The visitor saw a confirmation.</p></li>
+            <li><b>CRM contact</b><span>Created</span><p>The test email matches the new record.</p></li>
+            <li><b>Sales notification</b><span>Failed</span><p>The routing rule skipped the sales team.</p></li>
+          </ol>
+          <div class="finding"><b>Finding</b> When a visitor left the region blank, the rule had no one to notify. We added a default recipient and verified delivery with a second test.</div>
         </div>
-        <div class="ticket-row">
-          <p class="ticket-heading">What we’d do</p>
-          <p>Connect the order system to the spreadsheet so the totals fill in on their own, then check the numbers with you for two weeks.</p>
-        </div>
-        <dl class="ticket-terms">
-          <div><dt>Plan</dt><dd>Written for you</dd></div>
-          <div><dt>Price</dt><dd>Agreed first</dd></div>
-          <div><dt>Result</dt><dd>Shown to you</dd></div>
-        </dl>
       </figure>
     </section>
-
-    <section class="how" id="how" aria-labelledby="how-title">
-      <h2 id="how-title">How it works</h2>
+    <section id="how" class="how">
+      <p class="kicker">How it works</p>
+      <h2>Follow one inquiry all the way through.</h2>
       <ol class="steps">
-        {steps.map((step, index) => (
-          <li>
-            <span class="step-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-            <h3>{step.title}</h3>
-            <p>{step.text}</p>
-          </li>
-        ))}
+        <li><span class="step-number">01</span><h3>Agree on the test</h3><p>Tell us which form matters and who should get the lead. We agree on test data, access and timing first. We can work over a screen share or on a staging site.</p></li>
+        <li><span class="step-number">02</span><h3>Trace the delivery</h3><p>With permission, we submit a marked test and compare the confirmation, delivery logs and destination. We check for missing fields, duplicates and incorrect routing.</p></li>
+        <li><span class="step-number">03</span><h3>Get the evidence</h3><p>You get a short report with the steps, redacted evidence and our recommendation. If we can’t reproduce the issue, we explain what passed and what remains unverified.</p></li>
       </ol>
     </section>
-
-    <section class="any" aria-labelledby="any-title">
-      <div class="any-intro">
-        <h2 id="any-title">Any business. <em>Any problem.</em></h2>
-        <p>Shops, clinics, firms, trades, studios, suppliers, with five people or five hundred. If something keeps costing you time, money or customers, tell us about it. If we can’t help, we’ll say so.</p>
+    <section class="story" id="case">
+      <div>
+        <p class="kicker">Inside Synthworx &nbsp; / &nbsp; Field notes</p>
+        <h2>Four contacts.<br/>One shared ID.</h2>
+        <p>Our own inquiry emails arrived safely. But when people left the website field blank, our tracker used the same placeholder as the ID for four different contacts. Looking up any of them by that ID returned the first contact.</p>
+        <p>We reproduced the issue with sample data. Giving each request its own reference and linking it to the right contact resolved all four lookups in the test.</p>
       </div>
-      <div class="any-examples">
-        <p class="kicker">Made-up businesses with real problems</p>
-        <ul class="cases">
-          {examples.map(example => (
-            <li class="case">
-              <p class="case-tag">Made-up example</p>
-              <h3>{example.name}</h3>
-              <p class="case-kind">{example.kind}</p>
-              <p class="case-label">The problem</p>
-              <p class="case-problem">{example.problem}</p>
-              <p class="case-label">What we’d do</p>
-              <p>{example.fix}</p>
-            </li>
-          ))}
-        </ul>
-        <p class="any-note">These businesses are made up, and any likeness to a real one is a coincidence. The problems are real: each one comes up again and again in businesses of that kind. Yours doesn’t need to look like any of them.</p>
-        <details class="any-sources">
-          <summary>Where these problems come from</summary>
-          <ul>
-            {sources.map(source => (
-              <li>{source.topic}: {source.links.map((link, index) => (
-                <>{index > 0 && '; '}<a href={link.href} rel="noopener" target="_blank">{link.label}</a></>
-              ))}</li>
-            ))}
-          </ul>
-        </details>
+      <div class="replay">
+        <p class="kicker">Lookup test &nbsp; / &nbsp; Sample data</p>
+        <table>
+          <thead><tr><th>Expected</th><th>Before</th><th>After</th></tr></thead>
+          <tbody>{['A','B','C','D'].map(name => <tr><th>Contact {name}</th><td class:list={{wrong:name!=='A'}}>Contact A {name!=='A' && '×'}</td><td>Contact {name} ✓</td></tr>)}</tbody>
+        </table>
       </div>
     </section>
-
-    <section class="request" id="request" aria-labelledby="request-title">
+    <section id="pricing" class="how">
+      <p class="kicker">Pricing &nbsp; / &nbsp; USD</p>
+      <h2>One form. One destination.</h2>
+      <div class="prices">
+        <article><h3>Diagnosis <span>$149</span></h3><p>We test one inquiry path and give you the evidence, reproduction steps and recommended fix. Your developer can take it from there.</p><a href="#request">Request a diagnosis ↗</a></article>
+        <article><h3>Diagnosis &amp; repair <span>$299</span></h3><p>Includes the diagnosis, one agreed repair and a repeat test with before and after results. Upgrade after diagnosis for the $150 difference.</p><a href="#request">Discuss a repair ↗</a></article>
+      </div>
+      <p class="bounds">We confirm scope and timing in writing before work starts. New integrations, software fees and larger rebuilds are excluded. If the repair falls outside the agreed scope, you pay only $149 unless you approve a separate quote.</p>
+    </section>
+    <section id="request" class="request" aria-labelledby="request-title">
       <div class="request-intro">
-        <h2 id="request-title">Tell us about <em>your problem.</em></h2>
-        <p>We read every request ourselves and reply by email.</p>
-        <ul>
-          <li>Describe it in your own words. No technical terms needed.</li>
-          <li>Please leave out passwords, account keys and private files.</li>
-          <li>Prefer email? Write to <a href="mailto:hello@synthworx.com">hello@synthworx.com</a>.</li>
-        </ul>
+        <p class="kicker">Get in touch</p>
+        <h2 id="request-title">Where should the <em>inquiry go?</em></h2>
+        <p>Tell us what happened or what you’d like checked before launch. We’ll reply by email with the scope, price and earliest test date. There’s no charge to ask.</p>
+        <p>Working on a client site? We can send the report directly to your agency for review.</p>
+        <p><a href="mailto:hello@synthworx.com">hello@synthworx.com</a></p>
       </div>
       <form class="request-form" action="/requests" method="post">
         <div class="field-pair">
@@ -205,10 +84,10 @@ const sources = [
             <input name="site" autocomplete="url" inputmode="url" maxlength="300" placeholder="example.com" />
           </label>
         </div>
-        <label>What’s the problem?
+        <label>What should happen, and what happens instead?
           <textarea name="problem" rows="7" maxlength="4000" required aria-describedby="problem-hint"></textarea>
         </label>
-        <small id="problem-hint">What goes wrong, how often, and what it costs you. A few sentences is plenty.</small>
+        <small id="problem-hint">Mention the form and destination if you know them. Leave out passwords, account keys and customer details.</small>
         <div hidden aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
         <button type="submit">Send my request</button>
         <p role="status" id="request-status"></p>

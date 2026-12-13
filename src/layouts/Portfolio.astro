@@ -8,8 +8,8 @@ interface Props {
   description?: string;
 }
 const {
-  title = 'Synthworx | We fix business problems',
-  description = 'Tell Synthworx about a problem in your business. We reply with a plan for your business, and if you agree, we do the work.',
+  title = 'Synthworx | Website inquiry testing and lead delivery repair',
+  description = 'Find out why website inquiries fail to reach your inbox or CRM. Get a documented diagnosis for $149 or one agreed repair and a retest for $299.',
 } = Astro.props;
 const origin = Astro.site ?? new URL('https://synthworx.com');
 const canonical = new URL(Astro.url.pathname, origin);
@@ -39,7 +39,8 @@ const canonical = new URL(Astro.url.pathname, origin);
         <a class="wordmark" href="/" aria-label="Synthworx home"><img src="/favicon.svg" alt="" width="34" height="34" />Synthworx</a>
         <nav aria-label="Main navigation">
           <a class="nav-how" href="/#how">How it works</a>
-          <a class="nav-contact" href="/#request">Tell us your problem</a>
+          <a class="nav-how" href="/#pricing">Pricing</a>
+          <a class="nav-contact" href="/#request">Get in touch</a>
         </nav>
       </div>
     </header>
